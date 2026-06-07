@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holly Xiao — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --ink: #1A1410;
+    --muted: #6B6358;
+    --accent: #C4522A;
+    --accent-light: #F0E8E1;
+    --sage: #5A7A5C;
+    --sage-light: #EAF0EA;
+    --border: rgba(26,20,16,0.12);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+
+  .hero {
+    min-height: calc(100vh - 56px);
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 4rem; padding-bottom: 4rem;
+    max-width: 900px; margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--accent);
+  }
+
+  h1.display {
+    font-family: var(--serif); font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 1.5rem;
+  }
+
+  h1.display em { font-style: italic; color: var(--accent); }
+
+  .hero-desc {
+    font-size: 17px; color: var(--muted); max-width: 560px;
+    line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300;
+  }
+
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem; }
+  .tag {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.05em;
+    padding: 5px 14px; border-radius: 100px;
+    border: 1px solid var(--border); background: white;
+    color: var(--muted);
+  }
+
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 6px;
+    font-family: var(--sans); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.04em; cursor: pointer; text-decoration: none;
+    transition: all 0.2s; border: none;
+  }
+  .btn-primary { background: var(--ink); color: white; }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: white; border-color: var(--ink); }
+
+  .hero-scroll {
+    margin-top: auto; padding-top: 3rem;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .scroll-line { width: 40px; height: 1px; background: var(--muted); }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  h2.section-title {
+    font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  .exp-grid { display: grid; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 160px 1fr;
+    gap: 0 2rem; padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+
+  .exp-meta { padding-top: 2px; }
+  .exp-period {
+    font-size: 12px; color: var(--muted); letter-spacing: 0.04em;
+    line-height: 1.5; font-weight: 400;
+  }
+  .exp-company {
+    font-size: 12px; font-weight: 500; color: var(--accent);
+    margin-top: 6px; letter-spacing: 0.02em;
+  }
+  .exp-role {
+    font-family: var(--serif); font-size: 19px; font-weight: 700;
+    margin-bottom: 0.75rem; line-height: 1.3;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--muted); line-height: 1.6;
+    padding: 3px 0 3px 18px; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 10px;
+    top: 6px;
+  }
+
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .project-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.75rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,20,16,0.08); }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+  }
+  .project-num {
+    font-family: var(--serif); font-size: 48px; font-weight: 700;
+    color: var(--accent-light); line-height: 1; margin-bottom: 0.75rem;
+  }
+  .project-title {
+    font-family: var(--serif); font-size: 16px; font-weight: 700;
+    margin-bottom: 0.5rem; line-height: 1.3;
+  }
+  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+  .project-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 3px 10px; border-radius: 100px;
+    background: var(--accent-light); color: var(--accent);
+  }
+
+  .skills-wrapper { background: var(--ink); border-radius: 16px; padding: 3rem; }
+  .skills-wrapper .section-label { color: #C4866A; }
+  .skills-wrapper .section-label::after { background: rgba(255,255,255,0.1); }
+  .skills-wrapper h2.section-title { color: white; margin-bottom: 2.5rem; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .skill-group h3 {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #C4866A; font-weight: 500; margin-bottom: 1rem;
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 14px; color: rgba(255,255,255,0.75);
+    padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .skill-list li:last-child { border-bottom: none; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 15px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: white; border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.25rem; text-align: center;
+  }
+  .stat-num { font-family: var(--serif); font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .lang-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .lang-pill {
+    font-size: 13px; padding: 6px 16px; border-radius: 100px;
+    border: 1px solid var(--border); background: var(--accent-light);
+    color: var(--accent); font-weight: 500;
+  }
+
+  .contact-inner {
+    background: white; border: 1px solid var(--border);
+    border-radius: 16px; padding: 3rem;
+    display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+  }
+  .contact-title { font-family: var(--serif); font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .contact-sub { color: var(--muted); font-size: 15px; }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 500; color: var(--ink);
+    text-decoration: none; padding: 10px 16px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--cream);
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .contact-link:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  .contact-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem;
+    text-align: center; font-size: 12px; color: var(--muted);
+  }
+
+  @media (max-width: 680px) {
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-meta { display: flex; gap: 12px; align-items: baseline; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Holly Xiao</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div style="padding: 0 2rem;">
+  <div class="hero">
+    <div class="hero-eyebrow">Marketing & Insights</div>
+    <h1 class="display">Marketing<br>that moves <em>people.</em></h1>
+    <p class="hero-desc">
+      MSc Marketing Management graduate from RSM Erasmus with hands-on experience in consumer insights, digital marketing, and data analysis across FMCG and sustainability sectors.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Consumer Insights</span>
+      <span class="tag">Digital Marketing</span>
+      <span class="tag">Data Analysis</span>
+      <span class="tag">Brand Strategy</span>
+      <span class="tag">Power BI</span>
+      <span class="tag">FMCG</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in touch →</a>
+      <a href="#experience" class="btn btn-ghost">View my work</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll to explore
+    </div>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="section-label">Work Experience</div>
+  <h2 class="section-title">Where I've<br>made an impact</h2>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Mar 2025 – Aug 2025</div>
+        <div class="exp-company">Unilever, UFS</div>
+      </div>
+      <div>
+        <div class="exp-role">Consumer Market Insights Intern</div>
+        <ul class="exp-bullets">
+          <li>Led quantitative & qualitative research projects across B2B markets</li>
+          <li>Built a Power BI dashboard covering 12 priority markets with 9,000+ data points</li>
+          <li>Leveraged AI tools to accelerate research and elevate insight quality</li>
+          <li>Bridged communication between external agencies and internal stakeholders</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Sep 2023 – Dec 2023</div>
+        <div class="exp-company">GREEN Hospitality</div>
+      </div>
+      <div>
+        <div class="exp-role">Digital Marketing Intern</div>
+        <ul class="exp-bullets">
+          <li>Produced 5 podcast episodes for the GREEN Pursuits channel</li>
+          <li>Developed a sponsorship & business strategy pitch deck</li>
+          <li>Grew follower count and stakeholder engagement through targeted digital channels</li>
+          <li>Authored an in-depth sustainability case study for the hospitality sector</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Nov 2022 – Jun 2024</div>
+        <div class="exp-company">AthenaSummary</div>
+      </div>
+      <div>
+        <div class="exp-role">Writer & Language Checker</div>
+        <ul class="exp-bullets">
+          <li>Edited 10+ university course summaries for clarity and accuracy</li>
+          <li>Synthesized complex academic content into concise, accessible formats</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Selected Projects</div>
+  <h2 class="section-title">Work that<br>tells a story</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">Unilever Ice Cream Portfolio Analysis</div>
+      <p class="project-desc">Strategic brand analysis of Unilever's ice cream portfolio for an MSc Marketing course. Examined positioning, pricing dynamics, and growth opportunities across key markets.</p>
+      <div class="project-tags">
+        <span class="project-tag">Brand Strategy</span>
+        <span class="project-tag">Portfolio Analysis</span>
+        <span class="project-tag">FMCG</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Power BI Market Intelligence Dashboard</div>
+      <p class="project-desc">Built an end-to-end B2B market insights dashboard at Unilever UFS synthesizing 9,000+ data points from 12 international markets to support strategic decision-making.</p>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag">Data Viz</span>
+        <span class="project-tag">Consumer Insights</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">Swapfiets Brand Map</div>
+      <p class="project-desc">Developed a comprehensive brand positioning map for Swapfiets, mapping competitive landscape and identifying whitespace opportunities within the urban mobility market.</p>
+      <div class="project-tags">
+        <span class="project-tag">Brand Positioning</span>
+        <span class="project-tag">Competitive Analysis</span>
+        <span class="project-tag">Marketing Strategy</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-title">GREEN Hospitality Sustainability Case Study</div>
+      <p class="project-desc">Researched and produced an in-depth case study on sustainability practices in the hospitality industry, informing brand content strategy and thought leadership positioning.</p>
+      <div class="project-tags">
+        <span class="project-tag">Research</span>
+        <span class="project-tag">Sustainability</span>
+        <span class="project-tag">Content Strategy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="skills-wrapper">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">Skills &<br>tools</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Marketing</h3>
+        <ul class="skill-list">
+          <li>Consumer Insights</li>
+          <li>Digital Marketing</li>
+          <li>Brand Strategy</li>
+          <li>Market Research</li>
+          <li>A/B Testing</li>
+          <li>Pricing Strategy</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Technical</h3>
+        <ul class="skill-list">
+          <li>Power BI</li>
+          <li>Tableau</li>
+          <li>Excel (Advanced)</li>
+          <li>SPSS</li>
+          <li>Python</li>
+          <li>Adobe Photoshop</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Soft Skills</h3>
+        <ul class="skill-list">
+          <li>Project Management</li>
+          <li>Cross-functional Collaboration</li>
+          <li>Stakeholder Communication</li>
+          <li>Copywriting & Editing</li>
+          <li>Keyword Research & SEO</li>
+          <li>Intercultural Communication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Curious, structured,<br>and globally-minded</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a marketing graduate from Rotterdam School of Management with a BSc from the University of Amsterdam, where I specialized in Management in the Digital Age. I also completed an exchange semester at the University of Hong Kong.</p>
+      <p>My background spans FMCG (Unilever), sustainability (GREEN Hospitality), and student media, giving me a versatile lens for tackling marketing challenges with both creativity and data.</p>
+      <p>Outside work, I'm passionate about photography, tennis, snowboarding, and sustainability — themes that often find their way into my professional work too.</p>
+      <div class="lang-pills">
+        <span class="lang-pill">English — Fluent</span>
+        <span class="lang-pill">Mandarin — Fluent</span>
+        <span class="lang-pill">Finnish — Intermediate</span>
+        <span class="lang-pill">Dutch — Learning</span>
+      </div>
+    </div>
+    <div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years of experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Markets analyzed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Languages</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">9K+</div>
+          <div class="stat-label">Data points processed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <div class="contact-inner">
+    <div>
+      <div class="contact-title">Open to opportunities</div>
+      <p class="contact-sub">Currently based in Rotterdam. Looking for roles in marketing, consumer insights, or brand strategy. Let's talk.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:hefan.xiao@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        hefan.xiao@gmail.com
+      </a>
+      <a href="tel:+31635637572" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +31 635 637 572
+      </a>
+      <a href="https://www.linkedin.com" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Holly Xiao · Rotterdam, Netherlands · EU Citizen</p>
+</footer>
+
+</body>
+</html>
